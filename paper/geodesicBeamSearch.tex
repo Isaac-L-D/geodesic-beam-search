@@ -13,15 +13,22 @@
 \title{Geodesic Beam Search: A Modular Method for Discovering\\
 Novel Chaotic Attractors in Polynomial Vector Field Space}
 \author{%
-\begingroup
-\setlength{\tabcolsep}{0pt}
-\begin{tabular}{>{\centering\arraybackslash}p{0.48\textwidth}>{\centering\arraybackslash}p{0.48\textwidth}}
-Isaac Dash & Dr. William Hahn \\[4pt]
-\textit{Undergraduate Researcher} & \textit{Associate Professor} \\
-\textit{Department of Mathematics} & \textit{Department of Mathematics and Statistics} \\
-\textit{New York University} & \textit{Florida Atlantic University}
-\end{tabular}%
-\endgroup
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+Isaac Dash \\[4pt]
+\textit{Undergraduate Researcher} \\
+\textit{Department of Mathematics} \\
+\textit{Courant Institute School of Mathematics, Computing, and Data Science} \\
+\textit{New York University}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+Dr. William Edward Hahn \\[4pt]
+\textit{Associate Professor} \\
+\textit{Department of Mathematics and Statistics} \\
+\textit{Florida Atlantic University}
+\end{minipage}
 }
 \date{}
 
@@ -54,6 +61,25 @@ known or discovered system. We characterize the resulting yield dynamics,
 discuss limitations, and outline applications to forecasting benchmarks and
 data-driven system identification.
 \end{abstract}
+
+Chaotic systems appear throughout nature and engineering, from turbulent
+fluids to population dynamics, yet the catalog of known chaotic equations
+used by researchers has, until now, been built almost entirely by hand, one
+system at a time, over decades. This leaves open a basic question: how many
+more such systems are out there, and can discovering them be automated? We
+introduce Geodesic Beam Search, a method that starts from a small set of
+known chaotic systems and systematically explores nearby regions of
+equation space, using two independent, swappable decision rules---one that
+checks whether a candidate system is truly chaotic, and one that checks
+whether it is meaningfully different from everything already found---to
+grow a catalog of genuinely new discoveries round by round. Run for 15
+rounds from 36 starting systems, the method evaluates roughly 394{,}000
+candidate equations and surfaces 12{,}200 that are both chaotic and
+geometrically distinct from every other known or discovered system,
+expanding the available catalog of three-dimensional chaotic attractors by
+more than two orders of magnitude. Because the method treats its chaos- and
+novelty-detection rules as interchangeable components, it offers a reusable
+framework for future large-scale, automated attractor discovery.
 
 \section{Introduction}
 
@@ -306,7 +332,7 @@ systems seed round 1.
 
 Given a seed point $p \in S^{80}$ and a direction count $n$, the search
 constructs $n$ pairwise-equiangular unit tangent vectors at $p$ as follows.
-The $n$ standard basis vectors of $\mathbb{R}^n$, recentred on their own
+The $n$ standard basis vectors of $\mathbb{R}^n$, recentered on their own
 centroid and renormalized, form the vertices of a regular $(n-1)$-simplex:
 $n$ unit vectors in $\mathbb{R}^n$ with identical pairwise dot products.
 These must then be mapped into the 80-dimensional tangent space at $p$
@@ -1000,6 +1026,24 @@ meant to prioritize (shape difference, visual difference, or some other
 criterion entirely). Which notion best fits a given research goal is itself
 an open question this paper does not settle.
 
+\section*{Author Declarations}
+
+\subsection*{Conflict of Interest}
+
+The authors have no conflicts to disclose.
+
+\subsection*{Author Contributions}
+
+\textbf{Isaac Dash}: Conceptualization, Methodology, Software, Validation,
+Formal Analysis, Investigation, Visualization, Writing -- Original Draft,
+Writing -- Review \& Editing. \textbf{William Edward Hahn}: Supervision.
+
+\section*{AI Assistance Disclosure}
+
+Claude (Anthropic), via Claude Code, was used to assist with both the
+software implementation described in this paper and the writing of the
+paper itself, under the direction and review of the human authors.
+
 \section*{Code and Data Availability}
 
 The implementation of Geodesic Beam Search described in this paper, together
@@ -1009,12 +1053,6 @@ with the full discovery catalog from the 15-round run reported in
 Per-round discovery trajectories and explored tangent directions, too large
 to host in the code repository itself, are archived on Zenodo at
 \url{https://doi.org/10.5281/zenodo.23856993}.
-
-\section*{AI Assistance Disclosure}
-
-Claude (Anthropic), via Claude Code, was used to assist with both the
-software implementation described in this paper and the writing of the
-paper itself, under the direction and review of the human authors.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
