@@ -14,11 +14,11 @@ whether a candidate is genuinely chaotic and scores its fitness) and a **novelty
 
 Applying the method for 15 rounds, seeded from 36 known attractors, we evaluate roughly
 394,000 candidate systems, identify about 27,500 chaotic hits, and confirm 12,200 as
-geometrically distinct from every other known or discovered system.
+geometrically distinct from both the catalog and other discoveries.
 
 Full method, results, and discussion: [`paper/geodesicBeamSearch.pdf`](paper/geodesicBeamSearch.pdf)
 
-**Isaac Dash** (New York University), **Dr. William Hahn** (Florida Atlantic University)
+**Isaac Dash** (New York University), **Dr. William Edward Hahn** (Florida Atlantic University)
 
 ## Data
 
@@ -32,17 +32,17 @@ and are archived separately on Zenodo:
 
 ## Repository structure
 
-- **`geodesicBeamSearch/`** &mdash; the search implementation (`driver.py`, `engine.py`), its
+- **`geodesicBeamSearch/`** - the search implementation (`driver.py`, `engine.py`), its
   round-by-round output, and the diagnostic plots in this README's companion paper.
-- **`paper/`** &mdash; LaTeX source and compiled PDF.
-- **`perceptualSimilarity/`** &mdash; the novelty oracle (Zernike-moment/ICP shape-alignment)
+- **`paper/`** - LaTeX source and compiled PDF.
+- **`perceptualSimilarity/`** - the novelty oracle (Zernike-moment/ICP shape-alignment)
   and its validation scripts.
-- **`calibrationScripts/`** &mdash; one-off calibration/validation scripts for the chaos oracle
+- **`calibrationScripts/`** - one-off calibration/validation scripts for the chaos oracle
   and search parameters (arc-length, EMA thresholds, timeouts, etc.), kept for reproducibility.
-- **`attractorShapeAnalysis/`** &mdash; shape-descriptor and similarity-metric code shared by
+- **`attractorShapeAnalysis/`** - shape-descriptor and similarity-metric code shared by
   the novelty oracle.
 - **`ODEClass.py`**, **`DatasetPreprocessing.py`**, **`attractorDataset.csv`**,
-  **`selectedStrangeAttractors.csv`** &mdash; the known-attractor dataset and the ODE
+  **`selectedStrangeAttractors.csv`** - the known-attractor dataset and the ODE
   integration class used throughout.
 
 ## Running the search
@@ -61,8 +61,8 @@ This resumes from a checkpoint in `output/checkpoints/` if one exists, or starts
 Three interactive [Dash](https://dash.plotly.com/) apps for browsing the data, each run with
 `python3 <script>.py` and viewed at `localhost:8050`:
 
-- **`makeDiscoveryDashboard.py`** &mdash; browse the discovery catalog: inspect any hit's
+- **`makeDiscoveryDashboard.py`** - browse the discovery catalog: inspect any hit's
   trajectory, equation, and nearest cataloged neighbor.
-- **`makeDisagreementDashboard.py`** &mdash; inspect cases where the chaos and novelty oracles'
+- **`makeDisagreementDashboard.py`** - inspect cases where the chaos and novelty oracles'
   intermediate signals disagreed.
-- **`makeDatasetDashboard.py`** &mdash; browse the curated known-attractor seed dataset.
+- **`makeDatasetDashboard.py`** - browse the curated known-attractor seed dataset.

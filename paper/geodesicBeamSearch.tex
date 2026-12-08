@@ -44,7 +44,7 @@ iteratively expands a frontier of ``seed'' systems by stepping out along
 equiangular tangent directions via exact geodesics at several fixed arc-lengths,
 discards candidates that fall too close to already-cataloged territory, and
 retains only the top-ranked most chaotic new discoveries each round as the next
-round's seeds. This beam-search-style capping rule keeps per-round
+round's seeds. This beam-search capping rule keeps per-round
 computational cost roughly constant rather than compounding. Crucially, the
 search framework itself is decoupled from the two decision procedures it
 depends on: a \emph{chaos oracle}, which classifies whether a candidate system
@@ -56,8 +56,8 @@ rounds, seeded from 36 known attractors and using a multi-draw
 Lyapunov-exponent/correlation-dimension chaos oracle together with a
 Zernike-moment/ICP shape-alignment novelty oracle, we evaluate approximately
 394{,}000 candidate coefficient vectors, identify approximately 27{,}500
-chaotic hits, and confirm 12{,}200 as geometrically distinct from every other
-known or discovered system. We characterize the resulting yield dynamics,
+chaotic hits, and confirm 12{,}200 as geometrically distinct from both the
+catalog and other discoveries. We characterize the resulting yield dynamics,
 discuss limitations, and outline applications to forecasting benchmarks and
 data-driven system identification.
 \end{abstract}
@@ -594,6 +594,17 @@ capping step proper: it keeps per-round search cost roughly constant
 onward) rather than compounding with the full discovery count every round, as
 an earlier, uncapped variant of this search did.
 
+\subsection{AI Assistance Disclosure}
+\label{sec:ai-disclosure}
+
+Implementation of the search pipeline, calibration scripts, and
+figure-generation code described above was assisted by Claude Code
+(Anthropic, version 2.1.186), using the Claude Sonnet 5 model. The tool was
+used to accelerate implementation and iteration throughout the project's
+development. All code, analyses, and results were reviewed, tested, and
+verified by the authors, who take full responsibility for the accuracy,
+integrity, and originality of the work.
+
 \section{Results}
 \label{sec:results}
 
@@ -668,7 +679,7 @@ Across all 15 rounds, the framework evaluated 394{,}423 raw candidates
 surviving the catalog-proximity filter, of which 208{,}634 (53\%) integrated
 successfully, 27{,}496 (13\% of successes) were classified chaotic by the
 chaos oracle, and 12{,}200 (44\% of chaotic hits) were confirmed distinct from
-every other known or discovered system by the novelty oracle.
+both the catalog and other discoveries by the novelty oracle.
 
 Several patterns in Table~\ref{tab:rounds} and Figures~\ref{fig:taper}--%
 \ref{fig:diagnostics} are worth stating precisely before interpreting them in
@@ -1001,8 +1012,8 @@ steps, filters out re-exploration of known territory, and caps the next
 round's frontier to the fittest recent discoveries, while remaining agnostic
 to the specific rules used to decide what counts as chaotic and what counts
 as new. Over 15 rounds, starting from 36 known chaotic attractors, this
-produced 12{,}200 systems confirmed geometrically distinct from everything
-else known or discovered, out of roughly 394{,}000 candidates evaluated. The
+produced 12{,}200 systems confirmed geometrically distinct from both the
+catalog and other discoveries, out of roughly 394{,}000 candidates evaluated. The
 search's own yield dynamics are, we argue, as much a result of this work as
 the catalog itself: an early transient, a sustained but decaying yield
 ratio that never approaches exhaustion within the reported window, and a
@@ -1052,15 +1063,15 @@ The authors have no conflicts to disclose.
 
 \subsection*{Author Contributions}
 
-\textbf{Isaac Dash}: Conceptualization, Methodology, Software, Validation,
-Formal Analysis, Investigation, Visualization, Writing -- Original Draft,
-Writing -- Review \& Editing. \textbf{William Edward Hahn}: Supervision.
+\textbf{Isaac Dash}: Conceptualization (lead); Methodology (lead);
+Software (lead); Validation (lead); Formal analysis (lead); Investigation
+(lead); Visualization (lead); Writing -- original draft (lead); Writing --
+review and editing (lead). \textbf{William Edward Hahn}: Supervision (lead).
 
 \section*{AI Assistance Disclosure}
 
-Claude (Anthropic), via Claude Code, was used to assist with both the
-software implementation described in this paper and the writing of the
-paper itself, under the direction and review of the human authors.
+Claude Code (Anthropic) was used to assist with software implementation;
+see \S\ref{sec:ai-disclosure} for details.
 
 \section*{Code and Data Availability}
 
