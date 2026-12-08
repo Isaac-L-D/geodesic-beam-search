@@ -63,23 +63,25 @@ data-driven system identification.
 \end{abstract}
 
 Chaotic systems appear throughout nature and engineering, from turbulent
-fluids to population dynamics, yet the catalog of known chaotic equations
-used by researchers has, until now, been built almost entirely by hand, one
-system at a time, over decades. This leaves open a basic question: how many
-more such systems are out there, and can discovering them be automated? We
-introduce Geodesic Beam Search, a method that starts from a small set of
-known chaotic systems and systematically explores nearby regions of
-equation space, using two independent, swappable decision rules---one that
-checks whether a candidate system is truly chaotic, and one that checks
-whether it is meaningfully different from everything already found---to
-grow a catalog of genuinely new discoveries round by round. Run for 15
-rounds from 36 starting systems, the method evaluates roughly 394{,}000
-candidate equations and surfaces 12{,}200 that are both chaotic and
-geometrically distinct from every other known or discovered system,
-expanding the available catalog of three-dimensional chaotic attractors by
-more than two orders of magnitude. Because the method treats its chaos- and
-novelty-detection rules as interchangeable components, it offers a reusable
-framework for future large-scale, automated attractor discovery.
+fluids to population dynamics. Yet researchers have built the catalog of
+known chaotic equations almost entirely by hand, one system at a time, over
+decades. This leaves open a question: can discovery be automated in a
+systematic, guided way? We introduce Geodesic Beam Search, a method that
+starts from a set of known chaotic systems and systematically tests
+variations of them to find new ones. It uses two independent, swappable
+decision rules: one checks whether a candidate is truly chaotic, while
+the other checks whether it is unique among everything already found.
+Together, these rules let the method build up a growing set of new
+discoveries round by round, carrying forward only the best from each
+round to keep the search efficient. Run for 15 rounds from 36 systems
+drawn from this existing catalog, the method finds 12{,}200 new systems
+that are both chaotic and distinct from both the catalog and other
+discoveries. This expands the available catalog of three-dimensional
+chaotic attractors, the complex shapes chaotic systems trace out over
+time, by more than 100-fold. Because the method treats its
+chaos- and novelty-detection rules as interchangeable components, it
+offers a reusable framework for future large-scale, automated attractor
+discovery.
 
 \section{Introduction}
 
@@ -353,7 +355,7 @@ the reported run, $n = 40$.
 
 Equiangularity here is not merely a natural symmetric choice: it is
 provably the most mutually separated configuration of $n$ unit vectors
-possible in $\mathbb{R}^N$, for any $N$. For unit vectors, the pairwise dot
+possible in $\mathbb{R}^N$, for any $N$ \citep{Rankin_1955}. For unit vectors, the pairwise dot
 product $v_i \cdot v_j = \cos\theta_{ij}$ measures separation directly: a
 smaller (more negative) dot product means a larger angle between $v_i$ and
 $v_j$, so minimizing pairwise dot products is a direct measure of mutual
@@ -851,7 +853,7 @@ in the seed dataset's own coefficient file and the released catalog's: the
 55 known systems of \S\ref{sec:seeds} average only 6.8 of 81 nonzero
 coefficients (Lorenz itself has 7, \S\ref{sec:representationOfSearchSpace}). By contrast, every
 one of the 12{,}200 discovered systems is fully dense, with none having a
-single coefficient closer than $10^{-6}$ to zero. Geodesic stepping has no mechanism
+single coefficient closer than $10^{-6}$ to zero. Geodesic stepping currently has no mechanism
 that favors sparse directions, and neither the chaos nor the novelty oracle
 penalizes density, so a discovery's 81-term polynomial can carry many
 small-magnitude terms that contribute little to the actual trajectory but
@@ -1007,24 +1009,40 @@ ratio that never approaches exhaustion within the reported window, and a
 monotonic fitness-selection drift that is a direct consequence of the
 beam-capping rule rather than an independent finding.
 
-Future work includes: longer runs to determine whether yield eventually
-approaches a floor or a different steady regime; adaptive radius schedules in
-place of the fixed set used here; concretely substituting alternative chaos
-and novelty oracles to test the modularity claim of \S\ref{sec:modularity}
-directly, rather than only arguing for it structurally; formally
-separating the fitness criterion from the chaos oracle into its own
-independent fitness oracle, since nothing in the framework requires the
-two to be computed together; and a population-level
-statistical characterization of the 12{,}200-system catalog (Lyapunov spectra, bifurcation
-structure) as a follow-up paper in its own right. Finding an
-efficient, well-calibrated novelty oracle was itself one of the harder parts
-of this work (\S\ref{sec:novelty-oracle}), a difficulty also discussed in
-the Cascade calibration limitation, and a
-better one would likely improve the method's results substantially. But
-what counts as ``better'' depends on what notion of similarity the oracle is
-meant to prioritize (shape difference, visual difference, or some other
-criterion entirely). Which notion best fits a given research goal is itself
-an open question this paper does not settle.
+\section{Future Work}
+
+Future work could include:
+\begin{itemize}
+  \item Longer runs to determine whether yield eventually approaches a
+  floor or a different steady regime.
+  \item Adaptive radius schedules in place of the fixed set used here.
+  \item Concretely substituting alternative chaos and novelty oracles to
+  test the modularity claim of \S\ref{sec:modularity} directly, rather
+  than only arguing for it structurally.
+  \item Formally separating the fitness criterion from the chaos oracle
+  into its own independent fitness oracle, since nothing in the
+  framework requires the two to be computed together.
+  \item A population-level statistical characterization of the
+  12{,}200-system catalog (Lyapunov spectra, bifurcation structure) as a
+  follow-up paper in its own right.
+  \item Extending the representation beyond polynomial systems to other
+  basis functions (e.g., trigonometric terms) or to explicit
+  time-dependence, via the standard trick of introducing a phase
+  variable to keep the system autonomous. The geodesic-sphere search
+  mechanism itself would require no change for such an extension,
+  though the arc-length and radius calibrations reported here are
+  specific to the quadratic-polynomial basis and would need to be
+  redone for a different one.
+\end{itemize}
+
+Finding an efficient, well-calibrated novelty oracle was itself one of
+the harder parts of this work (\S\ref{sec:novelty-oracle}), a
+difficulty also discussed in the Cascade calibration limitation, and a
+better one would likely improve the method's results substantially.
+But what counts as ``better'' depends on what notion of similarity the
+oracle is meant to prioritize (shape difference, visual difference, or
+some other criterion entirely). Which notion best fits a given
+research goal is itself an open question this paper does not settle.
 
 \section*{Author Declarations}
 
