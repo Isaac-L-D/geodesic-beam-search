@@ -314,3 +314,20 @@
   year={1955}, 
   pages={139--144}
 }
+% The biblatex "dataset" entry type has no definition in plainnat.bst (the
+% classic-BibTeX style this paper uses), so plainnat silently drops fields
+% like "publisher" that a dataset entry would normally carry. Using a
+% "misc" entry with howpublished instead keeps the publisher (Zenodo)
+% visible in the rendered bibliography entry.
+@misc{dash_2026_23856993,
+  author       = {Dash, Isaac and
+                  Hahn, William Edward},
+  title        = {Geodesic Beam Search: Discovery Trajectory Data
+                   (15-Round Run)
+                  },
+  howpublished = {Zenodo},
+  month        = nov,
+  year         = 2026,
+  doi          = {10.5281/zenodo.23856993},
+  url          = {https://doi.org/10.5281/zenodo.23856993},
+}
